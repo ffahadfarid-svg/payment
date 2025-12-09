@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment Instrument Form</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; }
+  .form-group { margin-bottom: 15px; }
+  label { font-weight: bold; display: block; margin-bottom: 5px; }
+  input[type="text"], input[type="date"], select { width: 100%; padding: 8px; margin-bottom: 5px; box-sizing: border-box; }
+  .radio-group, .button-group { margin-bottom: 15px; }
+  .radio-group label { font-weight: normal; margin-right: 15px; }
+  .button-group button { padding: 10px 20px; margin-right: 10px; }
+  .group { border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 5px; }
+  .group legend { font-weight: bold; }
+</style>
+</head>
+<body>
+
+<form>
+
+  <div class="form-group">
+    <span><strong>Payment Instrument</strong></span>
+    <span><strong>Application No./Yr :</strong> 00025648/2018</span>
+  </div>
+
+  <div class="group">
+    <fieldset>
+      <legend>Payment Type & Action</legend>
+
+      <div class="radio-group">
+        <label><input type="radio" name="paymentType" value="Banker Cheque"> Banker Cheque</label>
+        <label><input type="radio" name="paymentType" value="Call Deposit Receipt"> Call Deposit Receipt</label>
+      </div>
+
+      <div class="form-group">
+        <label for="action">Action</label>
+        <select id="action" name="action" required>
+          <option value="">Select Action</option>
+          <option value="Duplicate">Duplicate</option>
+          <option value="Revalidate/Renew">Revalidate / Renew</option>
+          <option value="Caution Mark">Caution Mark</option>
+          <option value="Caution Release">Caution Release</option>
+          <option value="Reversal">Reversal</option>
+          <option value="Cancellation">Cancellation</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="instrumentNo">Instrument No.</label>
+        <input type="text" id="instrumentNo" name="instrumentNo">
+      </div>
+
+      <div class="form-group">
+        <label for="issueDate">Issue Date</label>
+        <input type="text" id="issueDate" name="issueDate">
+      </div>
+
+      <div class="form-group">
+        <label for="amount">Amount</label>
+        <input type="text" id="amount" name="amount">
+      </div>
+
+      <div class="form-group">
+        <label for="issuingBranch">Issuing Branch</label>
+        <input type="text" id="issuingBranch" name="issuingBranch" readonly>
+      </div>
+
+      <div class="form-group">
+        <label for="customerAC">Customer A/C No.</label>
+        <input type="text" id="customerAC" name="customerAC" readonly>
+      </div>
+
+      <div class="form-group">
+        <label for="accountTitle">Account Title</label>
+        <input type="text" id="accountTitle" name="accountTitle" readonly>
+      </div>
+
+      <div class="form-group">
+        <label for="status">Status</label>
+        <input type="text" id="status" name="status" readonly>
+      </div>
+
+      <div class="form-group">
+        <label for="requestMode">Request Mode</label>
+        <input type="text" id="requestMode" name="requestMode" readonly>
+      </div>
+
+      <div class="form-group">
+        <label for="beneficiary">Beneficiary</label>
+        <input type="text" id="beneficiary" name="beneficiary" readonly>
+      </div>
+
+      <div class="form-group">
+        <label for="reversalAC">Reversal A/C No.</label>
+        <select id="reversalAC" name="reversalAC">
+          <option value="Account Payment Instrument Created with">Account Payment Instrument Created with</option>
+          <option value="GL Account">GL Account</option>
+        </select>
+      </div>
+
+    </fieldset>
+  </div>
+
+  <div class="group">
+    <fieldset>
+      <legend>Revalidate / Renew</legend>
+
+      <div class="form-group">
+        <label for="renewed">Renewed</label>
+        <input type="text" id="renewed" name="renewed">
+      </div>
+
+      <div class="form-group">
+        <label for="renewedDate">Renewed Date</label>
+        <input type="date" id="renewedDate" name="renewedDate">
+      </div>
+
+      <div class="form-group">
+        <label for="noOfPrint">No. of Print</label>
+        <input type="text" id="noOfPrint" name="noOfPrint">
+      </div>
+
+      <div class="form-group">
+        <label for="stationaryNo">Stationary No.</label>
+        <input type="text" id="stationaryNo" name="stationaryNo">
+      </div>
+
+    </fieldset>
+  </div>
+
+  <div class="group">
+    <fieldset>
+      <legend>Charges</legend>
+
+      <div class="form-group">
+        <label for="debitAC">Debit A/C</label>
+        <select id="debitAC" name="debitAC">
+          <option value="Debit Customer Account">Debit Customer Account</option>
+          <option value="Debit Funding Account">Debit Funding Account</option>
+        </select>
+      </div>
+
+      <div class="radio-group">
+        <label><input type="radio" name="chargeAction" value="Change Charges Amount"> Change Charges Amount</label>
+        <label><input type="radio" name="chargeAction" value="Charges Waiver"> Charges Waiver</label>
+      </div>
+
+      <div class="form-group">
+        <label for="chargesAmount">Charges Amount</label>
+        <input type="text" id="chargesAmount" name="chargesAmount">
+      </div>
+
+      <div class="form-group">
+        <label for="fed">FED</label>
+        <input type="text" id="fed" name="fed">
+      </div>
+
+      <div class="form-group">
+        <label for="remarks">Remarks</label>
+        <input type="text" id="remarks" name="remarks">
+      </div>
+
+    </fieldset>
+  </div>
+
+  <div class="form-group">
+    <label for="statusRemarks">Enter Status Remarks</label>
+    <input type="text" id="statusRemarks" name="statusRemarks">
+  </div>
+
+  <div class="button-group">
+    <button type="submit">Scan Documents</button>
+    <button type="submit">OK</button>
+    <button type="submit">Print</button>
+    <button type="submit">Re-Print</button>
+    <button type="submit">Exit</button>
+  </div>
+
+</form>
+
+</body>
+</html>
